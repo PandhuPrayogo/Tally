@@ -1,0 +1,10 @@
+{
+  "raw_rows": 5180,
+  "duplicates_removed": 180,
+  "quarantined_rows": 67,
+  "clean_rows": 4933,
+  "missing_discount_filled": 199,
+  "formula_cells_neutralized": 1,
+  "raw_sha256": "1b0be06e8802f18960c6dfd606c7e95d46e13e9567d691d9af15c60777ead500",
+  "clean_sha256": "111535c94bf7ab2ccd03252a8d494e6b87932971dca016741cc8b359e31b78c7"
+}

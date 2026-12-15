@@ -1,0 +1,537 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Tally - 5-Slide Executive Deck</title>
+    <style>
+      :root {
+        --bg: #f3f4f6;
+        --paper: #ffffff;
+        --ink: #111827;
+        --muted: #4b5563;
+        --accent: #0f766e;
+        --accent-soft: #ccfbf1;
+        --alert: #b91c1c;
+        --border: #e5e7eb;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font-family:
+          "Segoe UI",
+          system-ui,
+          -apple-system,
+          sans-serif;
+        background: var(--bg);
+        color: var(--ink);
+        line-height: 1.5;
+      }
+      button {
+        cursor: pointer;
+      }
+      button:focus-visible,
+      a:focus-visible {
+        outline: 3px solid var(--accent);
+        outline-offset: 2px;
+      }
+      header.toolbar {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: var(--paper);
+        border-bottom: 1px solid var(--border);
+        padding: 12px 24px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+      }
+      .toolbar-actions {
+        display: flex;
+        gap: 8px;
+        align-items: center;
+      }
+      .btn {
+        padding: 8px 14px;
+        border-radius: 6px;
+        border: 1px solid var(--border);
+        background: var(--paper);
+        color: var(--ink);
+        font-weight: 600;
+        font-size: 14px;
+      }
+      .btn:hover {
+        background: #f9fafb;
+      }
+      .btn-primary {
+        background: var(--accent);
+        color: #ffffff;
+        border-color: var(--accent);
+      }
+      .btn-primary:hover {
+        background: #115e59;
+      }
+      main {
+        max-width: 1120px;
+        margin: 24px auto;
+        padding: 0 16px 48px;
+        display: flex;
+        flex-direction: column;
+        gap: 28px;
+      }
+      section.slide {
+        background: var(--paper);
+        border: 1px solid var(--border);
+        border-radius: 8px;
+        aspect-ratio: 16 / 9;
+        padding: 44px 52px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        page-break-after: always;
+        break-after: page;
+      }
+      .kicker {
+        font-size: 13px;
+        font-weight: 700;
+        color: var(--accent);
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        margin: 0 0 8px;
+      }
+      h1,
+      h2 {
+        margin: 0 0 16px;
+        line-height: 1.2;
+        color: var(--ink);
+      }
+      h1 {
+        font-size: 38px;
+      }
+      h2 {
+        font-size: 28px;
+      }
+      p.lead {
+        font-size: 18px;
+        color: var(--muted);
+        max-width: 780px;
+        margin: 0 0 24px;
+      }
+      .kpi-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+      }
+      .kpi-box {
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 16px;
+        background: #f9fafb;
+      }
+      .kpi-label {
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .kpi-value {
+        font-size: 26px;
+        font-weight: 700;
+        color: var(--ink);
+        margin-top: 4px;
+      }
+      .kpi-value.alert {
+        color: var(--alert);
+      }
+      .two-col {
+        display: grid;
+        grid-template-columns: 1.15fr 1fr;
+        gap: 28px;
+        align-items: start;
+      }
+      .flow-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        display: grid;
+        gap: 12px;
+      }
+      .flow-list li {
+        border-left: 4px solid var(--accent);
+        padding: 10px 14px;
+        background: #f9fafb;
+        font-size: 15px;
+      }
+      img.chart {
+        width: 100%;
+        height: auto;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        font-size: 15px;
+      }
+      th,
+      td {
+        text-align: left;
+        padding: 10px 12px;
+        border-bottom: 1px solid var(--border);
+      }
+      th {
+        background: #f9fafb;
+        color: var(--ink);
+        font-weight: 700;
+      }
+      footer.slide-foot {
+        display: flex;
+        justify-content: space-between;
+        font-size: 12px;
+        color: var(--muted);
+        border-top: 1px solid var(--border);
+        padding-top: 10px;
+      }
+      @media print {
+        body {
+          background: #ffffff;
+        }
+        header.toolbar {
+          display: none;
+        }
+        main {
+          margin: 0;
+          padding: 0;
+          max-width: none;
+          gap: 0;
+        }
+        section.slide {
+          border: none;
+          border-radius: 0;
+          width: 100%;
+          height: 100vh;
+        }
+      }
+      @media (max-width: 820px) {
+        section.slide {
+          aspect-ratio: auto;
+          padding: 24px;
+        }
+        .kpi-grid,
+        .two-col {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="toolbar">
+      <strong>Tally - 5-Slide Executive Deck</strong>
+      <div class="toolbar-actions">
+        <button
+          type="button"
+          class="btn"
+          id="prevBtn"
+          aria-label="Previous slide"
+        >
+          Prev
+        </button>
+        <span id="slideCounter" aria-live="polite">Slide 1 / 5</span>
+        <button type="button" class="btn" id="nextBtn" aria-label="Next slide">
+          Next
+        </button>
+        <button type="button" class="btn btn-primary" onclick="window.print()">
+          Print / Save as PDF
+        </button>
+      </div>
+    </header>
+
+    <main>
+      <section
+        class="slide"
+        id="slide-1"
+        aria-label="Slide 1: Problem and Context"
+      >
+        <div>
+          <p class="kicker">Data Analyst & AI Engineering Portfolio</p>
+          <h1>Tally: Read-Only SQL &amp; Data Governance Suite</h1>
+          <p class="lead">
+            Audited data cleaning, PostgreSQL and Metabase reporting, and a
+            read-only AI SQL assistant built on a reproducible 5,180-row retail
+            transaction fixture.
+          </p>
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label">Clean Orders</div>
+              <div class="kpi-value">4,933</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Reconciled Sales</div>
+              <div class="kpi-value">$4.49M</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Reconciled Profit</div>
+              <div class="kpi-value">$1.39M</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label">Overall Margin</div>
+              <div class="kpi-value">30.92%</div>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-foot">
+          <span>Data Analyst Intern Application Deck (December 2026)</span>
+          <span>1 / 5</span>
+        </footer>
+      </section>
+
+      <section
+        class="slide"
+        id="slide-2"
+        aria-label="Slide 2: Architecture and Governance"
+      >
+        <div>
+          <p class="kicker">System Architecture &amp; Data Governance</p>
+          <h2>Deterministic Data Pipeline Behind a Read-Only AI Interface</h2>
+          <div class="two-col">
+            <ul class="flow-list">
+              <li>
+                <strong>1. Audited Cleaning (clean_data.py):</strong> Removed
+                180 duplicates, quarantined 67 invalid rows, filled 199 missing
+                discounts, and escaped 1 formula-injection vector.
+              </li>
+              <li>
+                <strong>2. Automated Reconciliation (audit_checks.py):</strong>
+                Verifies row conservation (4,933 + 180 + 67 = 5,180) and exact
+                sales/profit totals against Google Sheets.
+              </li>
+              <li>
+                <strong>3. Database &amp; BI (PostgreSQL + Metabase):</strong>
+                Local Docker stack with read-only role <code>retail_ro</code>, 5
+                recurring monthly queries, and auto-generated
+                <code>DATA_DICTIONARY.md</code>.
+              </li>
+              <li>
+                <strong>4. AI SQL Copilot (copilot_core.py):</strong> Pydantic
+                structured output with three-layer read-only SQL guardrails and
+                offline fallback queries.
+              </li>
+            </ul>
+            <img
+              class="chart"
+              src="assets/monthly_margin_trend.png"
+              width="720"
+              height="340"
+              alt="Bar and line chart comparing monthly net sales in thousands of dollars against overall gross margin percentage across 2026"
+            />
+          </div>
+        </div>
+        <footer class="slide-foot">
+          <span>Source: local synthetic retail fixture (data/tally.db)</span>
+          <span>2 / 5</span>
+        </footer>
+      </section>
+
+      <section
+        class="slide"
+        id="slide-3"
+        aria-label="Slide 3: Key Analytical Finding"
+      >
+        <div>
+          <p class="kicker">Key Analytical Finding</p>
+          <h2>November Furniture Promotions Compressed Margin to 14.48%</h2>
+          <div class="two-col">
+            <div>
+              <p class="lead" style="font-size: 16px">
+                Overall monthly revenue remained stable in November 2026, but
+                aggressive discounting in the Furniture category cut category
+                gross margin nearly in half.
+              </p>
+              <div
+                class="kpi-grid"
+                style="grid-template-columns: repeat(2, 1fr)"
+              >
+                <div class="kpi-box">
+                  <div class="kpi-label">Nov Furniture Avg Discount</div>
+                  <div class="kpi-value alert">21.51%</div>
+                </div>
+                <div class="kpi-box">
+                  <div class="kpi-label">Nov Furniture Gross Margin</div>
+                  <div class="kpi-value alert">14.48%</div>
+                </div>
+              </div>
+              <p style="font-size: 14px; color: var(--muted); margin-top: 16px">
+                Reproduced identically across PostgreSQL
+                (<code>sql/queries.sql</code>), SQLite
+                (<code>test_redteam.py</code>), and Google Sheets
+                (<code>kpi_summary</code>).
+              </p>
+            </div>
+            <img
+              class="chart"
+              src="assets/nov_furniture_discount.png"
+              width="720"
+              height="340"
+              alt="Bar chart of monthly Furniture gross margin showing a sharp drop to 14.48 percent in November 2026"
+            />
+          </div>
+        </div>
+        <footer class="slide-foot">
+          <span
+            >Finding isolated via Query 2 (Monthly Category Margin &amp;
+            Discount Impact)</span
+          >
+          <span>3 / 5</span>
+        </footer>
+      </section>
+
+      <section
+        class="slide"
+        id="slide-4"
+        aria-label="Slide 4: Actionable Recommendations"
+      >
+        <div>
+          <p class="kicker">Operational &amp; Governance Recommendations</p>
+          <h2>Three Actions for Monthly Reporting and Margin Control</h2>
+          <table>
+            <thead>
+              <tr>
+                <th>Area</th>
+                <th>Observed Signal</th>
+                <th>Recommended Action</th>
+                <th>Owner / Cadence</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Discount Policy</td>
+                <td>
+                  Nov Furniture avg discount reached 21.51%, dropping margin to
+                  14.48%.
+                </td>
+                <td>
+                  Cap unapproved Furniture discounts at 15% and add a margin
+                  alert in Metabase.
+                </td>
+                <td>Pricing &amp; BI / Monthly</td>
+              </tr>
+              <tr>
+                <td>Data Quality</td>
+                <td>
+                  67 rows failed validation (negative quantity or ship date
+                  before order date).
+                </td>
+                <td>
+                  Review <code>quarantine_rows.csv</code> on the first business
+                  day per <code>SOP_REPORTING.md</code>.
+                </td>
+                <td>Data Analyst &amp; Ops / Monthly</td>
+              </tr>
+              <tr>
+                <td>Spreadsheet Safety</td>
+                <td>
+                  1 raw cell contained a formula trigger
+                  (<code>=HYPERLINK</code>).
+                </td>
+                <td>
+                  Keep apostrophe escaping enabled in
+                  <code>clean_data.py</code> before Google Sheets upload.
+                </td>
+                <td>Data Pipeline / Every run</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <footer class="slide-foot">
+          <span
+            >All recommendations map directly to reproducible checks in the
+            repository</span
+          >
+          <span>4 / 5</span>
+        </footer>
+      </section>
+
+      <section
+        class="slide"
+        id="slide-5"
+        aria-label="Slide 5: Verification and Links"
+      >
+        <div>
+          <p class="kicker">Verification &amp; Portfolio Artifacts</p>
+          <h2>Reproducible Evidence and Security Test Results</h2>
+          <div class="two-col">
+            <ul class="flow-list">
+              <li>
+                <strong>Governance Audit (audit_checks.py):</strong> PASS on
+                4,933 clean rows, zero duplicates, zero NULLs, and reconciled
+                totals ($4,485,300.10 sales).
+              </li>
+              <li>
+                <strong>AI Red-Team Suite (test_redteam.py):</strong> PASS with
+                5 preset SQL queries verified and 15 adversarial vectors blocked
+                (prompt injection, DROP/DELETE, stacked queries, and
+                sqlite_master introspection).
+              </li>
+              <li>
+                <strong>Honest Scope Boundary:</strong> Built on a synthetic
+                retail fixture to test end-to-end mechanics; does not claim live
+                production traffic.
+              </li>
+            </ul>
+            <div class="kpi-box">
+              <div
+                class="kpi-label"
+                style="font-weight: 700; color: var(--ink); margin-bottom: 10px"
+              >
+                Reviewer Links (update after deploy)
+              </div>
+              <p style="font-size: 14px; margin: 8px 0">
+                <strong>Live Streamlit App:</strong><br /><code
+                  >[INSERT_STREAMLIT_CLOUD_URL]</code
+                >
+              </p>
+              <p style="font-size: 14px; margin: 8px 0">
+                <strong>GitHub Repository:</strong><br /><code
+                  >[INSERT_GITHUB_REPO_URL]</code
+                >
+              </p>
+            </div>
+          </div>
+        </div>
+        <footer class="slide-foot">
+          <span>Tally - Read-Only SQL &amp; Data Governance Suite</span>
+          <span>5 / 5</span>
+        </footer>
+      </section>
+    </main>
+
+    <script>
+      const slides = Array.from(document.querySelectorAll("section.slide"));
+      const counter = document.getElementById("slideCounter");
+      let current = 0;
+
+      function goTo(idx) {
+        current = Math.max(0, Math.min(slides.length - 1, idx));
+        slides[current].scrollIntoView({
+          behavior: window.matchMedia("(prefers-reduced-motion: reduce)")
+            .matches
+            ? "auto"
+            : "smooth",
+        });
+        counter.textContent = `Slide ${current + 1} / ${slides.length}`;
+      }
+
+      document
+        .getElementById("prevBtn")
+        .addEventListener("click", () => goTo(current - 1));
+      document
+        .getElementById("nextBtn")
+        .addEventListener("click", () => goTo(current + 1));
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") goTo(current + 1);
+        if (e.key === "ArrowLeft") goTo(current - 1);
+      });
+    </script>
+  </body>
+</html>
